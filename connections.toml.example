@@ -1,0 +1,12 @@
+# Copy this block into ~/.snowflake/connections.toml on your machine.
+# Keep the real file outside this repository. This example has no secrets.
+
+[mfg_demo]
+account = "<org>-<account>"
+user = "<user>"
+authenticator = "externalbrowser"
+warehouse = "<warehouse>"
+role = "<role>"
+
+# Trial accounts that use a password can replace authenticator with:
+# password = "<password>"

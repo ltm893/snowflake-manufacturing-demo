@@ -1,0 +1,53 @@
+# Northline Components data-governance demo
+
+Synthetic Snowflake demo for a Data Governance Data Analyst interview. One gear pump, `GP-10042`, is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
+
+Manufacturing words used on the page are defined in [docs/layers.md](docs/layers.md) and [docs/tie-out.md](docs/tie-out.md).
+
+Certified result the deploy must reproduce:
+
+- Open demand 22 EA. Available inventory 16 EA. Short 6 EA.
+- Receipts 20 EA. Put away 16 EA. Timing gap 4 EA.
+- Legacy ERP item `88102` stays in the exception queue: 5 EA of demand and 20 EA on QA hold, with no approved crosswalk.
+
+## Run
+
+Install the [Snowflake CLI](https://docs.snowflake.com/en/developer-guide/snowflake-cli/index) (`snow`).
+
+Add a local connection named `mfg_demo`. Use [connections.toml.example](connections.toml.example) as the shape. Put the real file in `~/.snowflake/connections.toml`, with a warehouse and a role that can create a database. Do not commit that file.
+
+```bash
+./scripts/deploy.sh
+```
+
+The script uses one Snowflake session. It creates X-Small warehouse `MFG_DEMO_WH` when that name is missing, prints whether the warehouse was created or already existed, then drops and recreates only the database `MFG_DG_DEMO`. Approve the browser login once. To use another connection or an existing warehouse:
+
+```bash
+SNOWFLAKE_CONNECTION=my_connection SNOWFLAKE_WAREHOUSE=MY_WH ./scripts/deploy.sh
+```
+
+## Interview queries
+
+```sql
+SELECT * FROM MFG_DG_DEMO.RPT.PRODUCT_POSITION;
+
+SELECT * FROM MFG_DG_DEMO.RPT.EXCEPTION_QUEUE;
+
+SELECT sort_order, check_name, raw_picture, certified_result, residual
+FROM MFG_DG_DEMO.GOV.RECONCILIATION
+ORDER BY sort_order;
+```
+
+Supporting catalogs, if the conversation goes there:
+
+```sql
+SELECT * FROM MFG_DG_DEMO.GOV.LAYER_CATALOG ORDER BY sort_order;
+SELECT * FROM MFG_DG_DEMO.GOV.DATA_MAPPING;
+SELECT * FROM MFG_DG_DEMO.GOV.PROFILE_RESULT;
+SELECT * FROM MFG_DG_DEMO.GOV.LINEAGE_EDGE ORDER BY path_name, step_no;
+SELECT * FROM MFG_DG_DEMO.GOV.DQ_EXCEPTION;
+```
+
+## Power BI later
+
+Connect Power BI only to the `RPT` schema. Use `RPT.PRODUCT_POSITION` and `RPT.EXCEPTION_QUEUE`. Do not re-derive demand, available, short, received, or putaway in DAX. Those measures are certified in the view.

@@ -1,0 +1,11 @@
+# Local Snowflake credentials and machine files stay out of the repo.
+.DS_Store
+.env
+.env.*
+connections.toml
+*.p8
+*.pem
+*.key
+__pycache__/
+.venv/
+*.log
