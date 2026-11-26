@@ -1,6 +1,6 @@
 # Tie-out
 
-Figures the warehouse has to reproduce for golden product `GP-10042` (gear pump, 1 in, rev C). `GOV.RECONCILIATION` calculates these rows from the facts. Deploy fails if they drift.
+Figures the warehouse has to reproduce for golden product `GP-10042` (gear pump, 1 in, rev C). `GOV.RECONCILIATION` calculates these rows from the facts. Deploy fails if they drift. The queries that return this table, and what each column means, are in [validation.md](validation.md).
 
 | Check | Raw picture | Certified result | Residual |
 | --- | --- | --- | --- |

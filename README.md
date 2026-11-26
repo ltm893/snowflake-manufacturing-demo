@@ -2,7 +2,7 @@
 
 Synthetic Snowflake demo for a Data Governance Data Analyst interview. One gear pump, `GP-10042`, is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
 
-Manufacturing words used on the page are defined in [docs/layers.md](docs/layers.md) and [docs/tie-out.md](docs/tie-out.md).
+Manufacturing words, the tie-out, and what the validation queries return are in [docs/layers.md](docs/layers.md), [docs/tie-out.md](docs/tie-out.md), and [docs/validation.md](docs/validation.md).
 
 Certified result the deploy must reproduce:
 
@@ -27,6 +27,8 @@ SNOWFLAKE_CONNECTION=my_connection SNOWFLAKE_WAREHOUSE=MY_WH ./scripts/deploy.sh
 ```
 
 ## Interview queries
+
+What each result means is in [docs/validation.md](docs/validation.md).
 
 ```sql
 SELECT * FROM MFG_DG_DEMO.RPT.PRODUCT_POSITION;
