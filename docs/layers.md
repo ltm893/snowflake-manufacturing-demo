@@ -4,12 +4,12 @@ Northline Components, one gear pump (`GP-10042`). Each layer answers a different
 
 | Layer | Manufacturing content | Governance question |
 | --- | --- | --- |
-| Source / ERP and supplier file | Item master, sales orders, inventory snapshot, purchase-order receipts, supplier part numbers | What did the plant and the supplier actually send? |
-| Staging | Same rows, typed and trimmed, still on source keys | Is the extract complete and is each column the type the map says it is? |
-| MDM | Golden product `GP-10042`, crosswalk, unit conversion, match exceptions | Which source numbers are approved as the same product? |
-| EDW | Product dimension; order, inventory, and receipt facts in eaches | What is the enterprise grain for demand, stock, and inbound supply? |
-| Reporting | One row for `GP-10042`: demand 22 EA, available 16 EA, short 6 EA | What number is the business allowed to publish? |
-| Governance | Mapping catalog, profile results, lineage edges, reconciliation results, exception queue | Can I defend the published number? |
+| [Source / ERP and supplier file](schema-raw.md) | Item master, sales orders, inventory snapshot, purchase-order receipts, supplier part numbers | What did the plant and the supplier actually send? |
+| [Staging](schema-stg.md) | Same rows, typed and trimmed, still on source keys | Is the extract complete and is each column the type the map says it is? |
+| [MDM](schema-mdm.md) | Golden product `GP-10042`, crosswalk, unit conversion, match exceptions | Which source numbers are approved as the same product? |
+| [EDW](schema-edw.md) | Product dimension; order, inventory, and receipt facts in eaches | What is the enterprise grain for demand, stock, and inbound supply? |
+| [Reporting](schema-rpt.md) | One row for `GP-10042`: demand 22 EA, available 16 EA, short 6 EA | What number is the business allowed to publish? |
+| [Governance](schema-gov.md) | Mapping catalog, profile results, lineage edges, reconciliation results, exception queue | Can I defend the published number? |
 
 ## Words on this page
 

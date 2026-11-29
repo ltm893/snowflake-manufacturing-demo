@@ -2,7 +2,7 @@
 
 Synthetic Snowflake demo for a Data Governance Data Analyst interview. One gear pump, `GP-10042`, is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
 
-Manufacturing words, abbreviations, the tie-out, and what the validation queries return are in [docs/layers.md](docs/layers.md), [docs/glossary.md](docs/glossary.md), [docs/tie-out.md](docs/tie-out.md), and [docs/validation.md](docs/validation.md).
+Manufacturing words, abbreviations, the tie-out, and what the validation queries return are in [docs/layers.md](docs/layers.md), [docs/glossary.md](docs/glossary.md), [docs/tie-out.md](docs/tie-out.md), and [docs/validation.md](docs/validation.md). A diagram of each schema starts at [docs/schema-raw.md](docs/schema-raw.md).
 
 Certified result the deploy must reproduce:
 
