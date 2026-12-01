@@ -2,6 +2,8 @@
 
 Synthetic Snowflake demo for a Data Governance Data Analyst interview. One gear pump, `GP-10042`, is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
 
+The plants and the supplier do not share one name for that pump, and Cleveland counts cases while Austin counts single pumps. The work is to agree which names are the same pump, turn every count into single pumps, and show what was left out: an old item number that was never approved, pumps quality has not released, and a delivery that has arrived but is not on the shelf yet.
+
 Manufacturing words, abbreviations, the tie-out, and what the validation queries return are in [docs/layers.md](docs/layers.md), [docs/glossary.md](docs/glossary.md), [docs/tie-out.md](docs/tie-out.md), and [docs/validation.md](docs/validation.md). A diagram of each schema starts at [docs/schema-raw.md](docs/schema-raw.md).
 
 Certified result the deploy must reproduce:
