@@ -54,4 +54,4 @@ SELECT * FROM MFG_DG_DEMO.GOV.DQ_EXCEPTION;
 
 ## Power BI later
 
-Connect Power BI only to the `RPT` schema. Use `RPT.PRODUCT_POSITION` and `RPT.EXCEPTION_QUEUE`. Do not re-derive demand, available, short, received, or putaway in DAX. Those measures are certified in the view.
+Connect Power BI only to the `RPT` schema. Use `RPT.PRODUCT_POSITION` and `RPT.EXCEPTION_QUEUE`. Do not re-derive demand, available, short, received, or putaway in DAX. Those measures are certified in the view. Current progress is in [docs/status.md](docs/status.md).
