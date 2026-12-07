@@ -10,6 +10,7 @@ The Desktop page is done, and the report is in Power BI. https://dev.dliv.com do
 - My workspace contains the report `pump-position` and its semantic model. The imported page shows the certified row, the short of 6, and the exception.
 - Tenant settings: **Publish to web** is enabled for the whole organization, including new embed codes. **Block Public Internet Access** is disabled.
 - A public embed code was created. Keep it for a browser check. Do not paste that HTML into the website.
+- The Microsoft side of the embed is done. The Entra app is a member of the workspace, the client secret exists on the PC, and the workspace can issue an embed token.
 
 Snowflake, if the semantic model asks again: server `example.snowflakecomputing.com`, warehouse `MFG_DEMO_WH`. No on-premises gateway.
 
@@ -33,10 +34,8 @@ The caller must already be signed in. The function refuses a request with no Cog
 
 Amplify is the last step. Setting `PUMPS_EMBED_API_URL` before the function has a URL does nothing.
 
-1. Buy Power BI Pro for `dev@example.onmicrosoft.com`, and a Fabric F2 capacity. Put the workspace that holds `pump-position` on that capacity. A free My workspace can hold the uploaded report. It will not issue the embed token this site asks for.
-2. The Entra app already exists. Allow service principals to use Power BI, and add the app to the workspace. Keep the client secret in the function environment only.
-3. Deploy `scripts/pumpsEmbedToken.mjs` with the five values above. Confirm a signed-in call returns `reportId`, `embedUrl`, and `accessToken`.
-4. On the Amplify `dev` branch, set `PUMPS_EMBED_API_URL` to that function's URL and rebuild. That rebuild is what updates https://dev.dliv.com.
+1. Deploy `scripts/pumpsEmbedToken.mjs` with the five values above. Put the client secret in that function's environment on the PC. Confirm a signed-in call returns `reportId`, `embedUrl`, and `accessToken`.
+2. On the Amplify `dev` branch, set `PUMPS_EMBED_API_URL` to that function's URL and rebuild. That rebuild is what updates https://dev.dliv.com.
 
 Leave the Snowflake model unchanged. Do not add DAX that recomputes demand, available, short, received, or put away.
 
