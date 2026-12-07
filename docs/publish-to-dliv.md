@@ -25,8 +25,8 @@ Repo `dliv-web`, branch that deploys https://dev.dliv.com. The pane is `#pumps-r
 | `PBI_TENANT_ID` | `00000000-0000-0000-0000-000000000001` |
 | `PBI_CLIENT_ID` | `00000000-0000-0000-0000-000000000002` |
 | `PBI_CLIENT_SECRET` | Created on the PC. Do not commit it |
-| `PBI_WORKSPACE_ID` | `00000000-0000-0000-0000-000000000005` |
-| `PBI_REPORT_ID` | `00000000-0000-0000-0000-000000000006` |
+| `PBI_WORKSPACE_ID` | `00000000-0000-0000-0000-000000000003` |
+| `PBI_REPORT_ID` | `00000000-0000-0000-0000-000000000004` |
 
 The caller must already be signed in. The function refuses a request with no Cognito `sub`.
 
