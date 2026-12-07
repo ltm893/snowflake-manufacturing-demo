@@ -26,6 +26,6 @@ Interview demo for one physical part: a 1-inch gear pump, revision C, golden id 
 
 ## Next
 
-Learn Power BI on `pump-position.pbix`. The page is done when the pump row and the short of 6 are easy to read. After that, publish, then embed.
+Learn Power BI on `pump-position.pbix`. The page is done when the pump row and the short of 6 are easy to read. After that, publish, then embed. The steps are in [publish-to-dliv.md](publish-to-dliv.md).
 
 Until then, do not change the Snowflake model, do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
