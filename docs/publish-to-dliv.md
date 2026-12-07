@@ -22,10 +22,10 @@ Repo `dliv-web`, branch that deploys https://dev.dliv.com. The pane is `#pumps-r
 | Name | Value |
 | --- | --- |
 | `PBI_TENANT_ID` | `00000000-0000-0000-0000-000000000001` |
-| `PBI_CLIENT_ID` | Entra app id, not created yet |
-| `PBI_CLIENT_SECRET` | That app's secret. Do not commit it |
-| `PBI_WORKSPACE_ID` | Workspace that holds `pump-position`. My workspace has its own id |
-| `PBI_REPORT_ID` | The `pump-position` report id, from the open report URL |
+| `PBI_CLIENT_ID` | `00000000-0000-0000-0000-000000000002` |
+| `PBI_CLIENT_SECRET` | Created on the PC. Do not commit it |
+| `PBI_WORKSPACE_ID` | `00000000-0000-0000-0000-000000000005` |
+| `PBI_REPORT_ID` | `00000000-0000-0000-0000-000000000006` |
 
 The caller must already be signed in. The function refuses a request with no Cognito `sub`.
 
@@ -34,7 +34,7 @@ The caller must already be signed in. The function refuses a request with no Cog
 Amplify is the last step. Setting `PUMPS_EMBED_API_URL` before the function has a URL does nothing.
 
 1. Buy Power BI Pro for `dev@example.onmicrosoft.com`, and a Fabric F2 capacity. Put the workspace that holds `pump-position` on that capacity. A free My workspace can hold the uploaded report. It will not issue the embed token this site asks for.
-2. In Entra, register an app. Grant it Power BI service permission. Create a client secret. Allow service principals to use Power BI, and add the app to the workspace.
+2. The Entra app already exists. Allow service principals to use Power BI, and add the app to the workspace. Keep the client secret in the function environment only.
 3. Deploy `scripts/pumpsEmbedToken.mjs` with the five values above. Confirm a signed-in call returns `reportId`, `embedUrl`, and `accessToken`.
 4. On the Amplify `dev` branch, set `PUMPS_EMBED_API_URL` to that function's URL and rebuild. That rebuild is what updates https://dev.dliv.com.
 
