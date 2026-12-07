@@ -19,13 +19,12 @@ Interview demo for one physical part: a 1-inch gear pump, revision C, golden id 
 ## Where the work stands
 
 - The Snowflake demo is built, loaded, and pushed on branch `dev`.
-- Power BI Desktop on the Windows PC is connected to Snowflake. Both reporting views are imported.
-- The report page is started and still being learned. Save it on the PC as `pump-position.pbix`. That file stays on the PC and is not committed.
-- Power BI Pro and a Fabric F2 capacity are not bought yet. Other people cannot see the report until it is published and embedded on the Pumps page.
-- The Pumps page in the separate website repo already lists the RAW query tasks. Its report pane stays empty until the published report is connected.
+- The Power BI page is done and saved on the Windows PC as `pump-position.pbix`. That file is not committed.
+- The report is uploaded to Power BI My workspace as `pump-position`, signed in as `dev@example.onmicrosoft.com`. Publish to web is on, and a public embed code exists. The Pumps page does not use that iframe.
+- Power BI Pro and a Fabric F2 capacity are not bought yet. `dliv-web` keeps the report pane empty until an embed-token API is deployed and `PUMPS_EMBED_API_URL` is set.
 
 ## Next
 
-Learn Power BI on `pump-position.pbix`. The page is done when the pump row and the short of 6 are easy to read. After that, publish, then embed. The steps are in [publish-to-dliv.md](publish-to-dliv.md).
+Deploy the embed token, then set the Amplify variable and rebuild the `dev` branch. The account, the tenant, and the five settings the token function requires are in [publish-to-dliv.md](publish-to-dliv.md).
 
-Until then, do not change the Snowflake model, do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
+Do not change the Snowflake model, do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
