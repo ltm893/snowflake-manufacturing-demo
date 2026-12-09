@@ -20,15 +20,13 @@ Interview demo for one physical part: a 1-inch gear pump, revision C, golden id 
 
 - The Snowflake demo is built, loaded, and pushed on branch `dev`.
 - The Power BI page is done and saved on the Windows PC as `pump-position.pbix`. That file is not committed. It has three visuals: Product Position, a Short card, and Exceptions.
-- The report is uploaded to Power BI My workspace as `pump-position`, signed in as `dev@example.onmicrosoft.com`. Publish to web is on, and a public embed code exists. The Pumps page does not use that iframe.
-- The Microsoft side is done. The Entra app is a member of the workspace, and that workspace can issue an embed token. The client id, workspace id, and report id are in [publish-to-dliv.md](publish-to-dliv.md). The client secret stays on the PC and is not committed.
-- `dliv-web` still keeps the report pane empty. `scripts/pumpsEmbedToken.mjs` is written and not deployed. That repo does not deploy an AWS stack. The secret belongs in the function environment only. It is not an Amplify variable and it is not written into the HTML.
+- The report the site uses is `pump-position` in workspace `pumps-demo`, on the Fabric trial capacity, signed in as `dev@example.onmicrosoft.com`. An older copy remains in My workspace. Publish to web is on, and a public embed code exists. The Pumps page does not use that iframe.
+- The Entra app `pumps-embedded` is a Member of `pumps-demo`. The client id, workspace id, and report id are in [publish-to-dliv.md](publish-to-dliv.md). The client secret stays in the Lambda environment and is not committed.
+- The signed-in Pumps page on https://dev.dliv.com shows the certified report. A visitor sees the product row, Short 6, and the 88102 exception.
+- `GET /pumps/embed` is deployed on the dropbox API at `https://example.execute-api.us-east-1.amazonaws.com/prod/pumps/embed`. The Amplify `dev` branch sets `PUMPS_EMBED_API_URL` to that address. `main` does not have the variable.
 
 ## Next
 
-Deploy the token function on the PC, where the secret already is.
+The embed is working. Leave the Snowflake model unchanged. Do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
 
-1. Deploy `scripts/pumpsEmbedToken.mjs` with the five values in its environment. Confirm a signed-in call returns `reportId`, `embedUrl`, and `accessToken`.
-2. On the Amplify `dev` branch, set `PUMPS_EMBED_API_URL` to that function's URL and rebuild. That rebuild updates https://dev.dliv.com.
-
-Do not change the Snowflake model, do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
+The workspace is on the Fabric trial, not a purchased F2 capacity. The embed lasts for the rest of that trial.

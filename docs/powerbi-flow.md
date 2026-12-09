@@ -114,4 +114,4 @@ The app is a Member of `pumps-demo`. A call from this PC already returned the re
  main does not have the variable
 ```
 
-The dev branch rebuild succeeded. A signed-in visit to the Pumps page on https://dev.dliv.com is the remaining check. The client secret stays in the Lambda environment.
+The dev branch rebuild succeeded. A signed-in visit to the Pumps page on https://dev.dliv.com shows the certified report. The client secret stays in the Lambda environment.

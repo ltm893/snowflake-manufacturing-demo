@@ -1,24 +1,24 @@
 # Publish the pump report to dliv.com
 
-The Desktop page is done, and the report is in Power BI. https://dev.dliv.com does not show it yet. The Pumps page does not use the public iframe.
+The Desktop page is done, and the signed-in Pumps page on https://dev.dliv.com shows the certified report. The Pumps page does not use the public iframe.
 
 ## Done
 
 - The report file on the Windows PC is `pump-position.pbix`. It is not committed.
 - Power BI is signed in as `dev@example.onmicrosoft.com`. The personal account `user@example.net` cannot sign in to Power BI.
 - The Entra tenant is `example.onmicrosoft.com`. Tenant id `00000000-0000-0000-0000-000000000001`.
-- My workspace contains the report `pump-position` and its semantic model. The imported page shows the certified row, the short of 6, and the exception.
+- Workspace `pumps-demo` contains the report `pump-position` and its semantic model, on the Fabric trial capacity. The page shows the certified row, the short of 6, and the exception. An older copy remains in My workspace. The site uses the `pumps-demo` report.
 - Tenant settings: **Publish to web** is enabled for the whole organization, including new embed codes. **Block Public Internet Access** is disabled.
 - A public embed code was created. Keep it for a browser check. Do not paste that HTML into the website.
-- The Microsoft side of the embed is done. The Entra app is a member of the workspace, the client secret exists on the PC, and the workspace can issue an embed token.
+- The Microsoft side of the embed is done. The Entra app `pumps-embedded` is a Member of `pumps-demo`, the client secret is in the Lambda environment, and the workspace issues an embed token.
 
 Snowflake, if the semantic model asks again: server `example.snowflakecomputing.com`, warehouse `MFG_DEMO_WH`. No on-premises gateway.
 
 ## What the website actually does
 
-Repo `dliv-web`, branch that deploys https://dev.dliv.com. The pane is `#pumps-report` in `overlay/pumps.html`. After sign-in, `overlay/pumps.js` reads `pumps.embed_api_url` and embeds the report with the Power BI script. That address comes from the Amplify variable `PUMPS_EMBED_API_URL`. While it is blank, the page says the report is not connected.
+Repo `dliv-web`, branch `dev`, deploys https://dev.dliv.com. The pane is `#pumps-report` in `overlay/pumps.html`. After sign-in, `overlay/pumps.js` reads `pumps.embed_api_url` and embeds the report with the Power BI script. That address comes from the Amplify variable `PUMPS_EMBED_API_URL`.
 
-`scripts/pumpsEmbedToken.mjs` is the token function. It is not deployed. This repo does not create AWS stacks. The function returns 503 until all five of these are set:
+The token function is deployed. `token-function` serves it at `GET /pumps/embed` on `https://example.execute-api.us-east-1.amazonaws.com/prod/pumps/embed`. The Amplify `dev` branch sets `PUMPS_EMBED_API_URL` to that address. `main` does not. The source of the function is `dliv-web/scripts/pumpsEmbedToken.mjs`. The five values below are in the Lambda environment:
 
 | Name | Value |
 | --- | --- |
@@ -30,14 +30,9 @@ Repo `dliv-web`, branch that deploys https://dev.dliv.com. The pane is `#pumps-r
 
 The caller must already be signed in. The function refuses a request with no Cognito `sub`.
 
-## Next, before Amplify
+## On the page
 
-Amplify is the last step. Setting `PUMPS_EMBED_API_URL` before the function has a URL does nothing.
-
-1. Deploy `scripts/pumpsEmbedToken.mjs` with the five values above. Put the client secret in that function's environment on the PC. Confirm a signed-in call returns `reportId`, `embedUrl`, and `accessToken`.
-2. On the Amplify `dev` branch, set `PUMPS_EMBED_API_URL` to that function's URL and rebuild. That rebuild is what updates https://dev.dliv.com.
-
-Leave the Snowflake model unchanged. Do not add DAX that recomputes demand, available, short, received, or put away.
+A signed-in visit to the Pumps page shows the certified report. Leave the Snowflake model unchanged. Do not add DAX that recomputes demand, available, short, received, or put away. The workspace is on the Fabric trial, not a purchased F2 capacity.
 
 ## Check after it is on the page
 
