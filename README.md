@@ -2,7 +2,7 @@
 
 Northline Components is a fictitious company used in this demo. The demo was built to understand data governance in manufacturing, and to work with Snowflake and Power BI.
 
-One gear pump, `GP-10042`, is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
+We are working with one product, a gear pump, `GP-10042`. It is mapped from ERP and a supplier file through MDM into an enterprise warehouse and a certified report row.
 
 The plants and the supplier do not share one name for that pump, and Cleveland counts cases while Austin counts single pumps. The work is to agree which names are the same pump, turn every count into single pumps, and show what was left out: an old item number that was never approved, pumps quality has not released, and a delivery that has arrived but is not on the shelf yet.
 
