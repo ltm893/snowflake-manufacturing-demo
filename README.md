@@ -52,6 +52,10 @@ SELECT * FROM MFG_DG_DEMO.GOV.LINEAGE_EDGE ORDER BY path_name, step_no;
 SELECT * FROM MFG_DG_DEMO.GOV.DQ_EXCEPTION;
 ```
 
-## Power BI later
+## Power BI
 
-Connect Power BI only to the `RPT` schema. Use `RPT.PRODUCT_POSITION` and `RPT.EXCEPTION_QUEUE`. Do not re-derive demand, available, short, received, or putaway in DAX. Those measures are certified in the view. Current progress is in [docs/status.md](docs/status.md).
+Power BI displays the certified views. It does not recompute them. Connect only to `RPT.PRODUCT_POSITION` and `RPT.EXCEPTION_QUEUE`. Do not re-derive demand, available, short, received, or putaway in DAX.
+
+A signed-in visit to the Pumps page on https://dev.dliv.com shows that report: the product row, the short of 6, and the `88102` exception. The same page walks the RAW files first. The report file stays on the PC and is not in this repo.
+
+How the numbers move from Snowflake to that page is in [docs/powerbi-flow.md](docs/powerbi-flow.md). Where the work stands is in [docs/status.md](docs/status.md). The workspace is on a Fabric trial, so the embed lasts for the rest of that trial.
