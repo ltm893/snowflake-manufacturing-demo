@@ -1,6 +1,6 @@
 # Power BI flow
 
-Certified numbers stay in Snowflake. Power BI displays them. https://dev.dliv.com shows that report only after a signed-in user asks the token function for an embed token.
+Certified numbers stay in Snowflake. Power BI displays them. The signed-in Pumps page shows that report only after a signed-in user asks the token function for an embed token.
 
 The public "Publish to web" iframe is a separate link. The Pumps page does not use it.
 
@@ -28,13 +28,13 @@ The public "Publish to web" iframe is a separate link. The Pumps page does not u
         |  Power BI Import. The report does not recompute these in DAX.
         v
  Power BI Desktop
- pump-position.pbix
+ pump-position.pbix, kept on the machine that built it
  three visuals: Product Position, Short 6, Exceptions
         |
         |  uploaded to the service
         v
  Power BI workspace pumps-demo
- on the Fabric trial capacity
+ on a Fabric trial capacity
  report pump-position
 ```
 
@@ -42,28 +42,26 @@ The public "Publish to web" iframe is a separate link. The Pumps page does not u
 
 ```
  browser
- https://dev.dliv.com
+ signed-in Pumps page
         |
-        |  Cognito sign-in
+        |  sign-in
         v
  Pumps page
- overlay/pumps.html
  pane #pumps-report
         |
-        |  overlay/pumps.js
-        |  reads pumps.embed_api_url
-        |  that value is the Amplify variable PUMPS_EMBED_API_URL
+        |  page script
+        |  reads the embed API address
+        |  that value is an environment variable on the site
         |
-        |  authFetch sends the Cognito token
+        |  the request sends the sign-in token
         v
  API Gateway
- Cognito authorizer puts sub on the event
+ authorizer puts the sign-in subject on the event
         |
         v
  token function
- dliv-web scripts/pumpsEmbedToken.mjs
         |
-        +-- no Cognito sub -----------------> 401 Sign in required.
+        +-- no sign-in subject -----------> 401 Sign in required.
         |
         +-- any of the five env vars blank -> 503 The report is not connected.
         |
@@ -71,7 +69,6 @@ The public "Publish to web" iframe is a separate link. The Pumps page does not u
         |  scope https://analysis.windows.net/powerbi/api/.default
         v
  Entra ID
- tenant example.onmicrosoft.com
  app pumps-embedded
         |
         |  Azure AD access token
@@ -91,27 +88,20 @@ The public "Publish to web" iframe is a separate link. The Pumps page does not u
 
 ## Ids the token function uses
 
-```
- PBI_TENANT_ID      00000000-0000-0000-0000-000000000001
- PBI_CLIENT_ID      00000000-0000-0000-0000-000000000002
- PBI_WORKSPACE_ID   00000000-0000-0000-0000-000000000003
- PBI_REPORT_ID      00000000-0000-0000-0000-000000000004
- PBI_CLIENT_SECRET  function environment only
-```
+The function environment holds `PBI_TENANT_ID`, `PBI_CLIENT_ID`, `PBI_WORKSPACE_ID`, `PBI_REPORT_ID`, and `PBI_CLIENT_SECRET`. The secret stays in that environment. The other four values stay in local notes. None of them are in this file.
 
-The app is a Member of `pumps-demo`. A call from this PC already returned the report and an embed token. My workspace ids are not used.
+The app is a Member of `pumps-demo`.
 
 ## Deployed
 
 ```
  GET /pumps/embed
- https://example.execute-api.us-east-1.amazonaws.com/prod/pumps/embed
         |
-        |  Cognito authorizer. A call with no sign-in returns 401.
+        |  authorizer. A call with no sign-in returns 401.
         v
- Amplify dev branch
- PUMPS_EMBED_API_URL is that address
- main does not have the variable
+ site dev environment
+ the embed API address is set there
+ the main environment does not have the variable
 ```
 
-The dev branch rebuild succeeded. A signed-in visit to the Pumps page on https://dev.dliv.com shows the certified report. The client secret stays in the Lambda environment.
+A signed-in visit to the Pumps page shows the certified report. The client secret stays in the function environment.

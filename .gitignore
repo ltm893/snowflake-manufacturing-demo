@@ -9,3 +9,7 @@ connections.toml
 __pycache__/
 .venv/
 *.log
+
+# Working notes with sign-in addresses, account ids, and live endpoints.
+# Clean copies of these notes are the tracked files under docs/.
+docs/private/

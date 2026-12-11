@@ -1,38 +1,36 @@
-# Publish the pump report to dliv.com
+# Publish the pump report
 
-The Desktop page is done, and the signed-in Pumps page on https://dev.dliv.com shows the certified report. The Pumps page does not use the public iframe.
+The Desktop report is done, and a signed-in Pumps page shows the certified report. The Pumps page does not use the public iframe.
 
 ## Done
 
-- The report file on the Windows PC is `pump-position.pbix`. It is not committed.
-- Power BI is signed in as `dev@example.onmicrosoft.com`. The personal account `user@example.net` cannot sign in to Power BI.
-- The Entra tenant is `example.onmicrosoft.com`. Tenant id `00000000-0000-0000-0000-000000000001`.
-- Workspace `pumps-demo` contains the report `pump-position` and its semantic model, on the Fabric trial capacity. The page shows the certified row, the short of 6, and the exception. An older copy remains in My workspace. The site uses the `pumps-demo` report.
-- Tenant settings: **Publish to web** is enabled for the whole organization, including new embed codes. **Block Public Internet Access** is disabled.
-- A public embed code was created. Keep it for a browser check. Do not paste that HTML into the website.
-- The Microsoft side of the embed is done. The Entra app `pumps-embedded` is a Member of `pumps-demo`, the client secret is in the Lambda environment, and the workspace issues an embed token.
+- The report file is `pump-position.pbix` on the machine that built it. It is not committed.
+- Workspace `pumps-demo` contains the report `pump-position` and its semantic model, on a Fabric trial capacity. The page shows the certified row, the short of 6, and the exception. An older copy remains in My workspace. The site uses the `pumps-demo` report.
+- A public embed code can be kept for a browser check. Do not paste that HTML into the website.
+- The Entra app `pumps-embedded` is a Member of `pumps-demo`, the client secret is in the token function's environment, and the workspace issues an embed token.
+- Sign-in addresses, the tenant id, the Snowflake server name, and the embed URL stay in local notes. They are not in this file.
 
-Snowflake, if the semantic model asks again: server `example.snowflakecomputing.com`, warehouse `MFG_DEMO_WH`. No on-premises gateway.
+Snowflake, if the semantic model asks again: warehouse `MFG_DEMO_WH`. No on-premises gateway.
 
 ## What the website actually does
 
-Repo `dliv-web`, branch `dev`, deploys https://dev.dliv.com. The pane is `#pumps-report` in `overlay/pumps.html`. After sign-in, `overlay/pumps.js` reads `pumps.embed_api_url` and embeds the report with the Power BI script. That address comes from the Amplify variable `PUMPS_EMBED_API_URL`.
+After sign-in, the Pumps page reads an embed API address and embeds the report with the Power BI script. That address comes from an environment variable on the site.
 
-The token function is deployed. `token-function` serves it at `GET /pumps/embed` on `https://example.execute-api.us-east-1.amazonaws.com/prod/pumps/embed`. The Amplify `dev` branch sets `PUMPS_EMBED_API_URL` to that address. `main` does not. The source of the function is `dliv-web/scripts/pumpsEmbedToken.mjs`. The five values below are in the Lambda environment:
+The token function is deployed at `GET /pumps/embed`. The site's dev environment points at that function. The main environment does not. The five values below are in the function environment, not in this repo:
 
 | Name | Value |
 | --- | --- |
-| `PBI_TENANT_ID` | `00000000-0000-0000-0000-000000000001` |
-| `PBI_CLIENT_ID` | `00000000-0000-0000-0000-000000000002` |
-| `PBI_CLIENT_SECRET` | Created on the PC. Do not commit it |
-| `PBI_WORKSPACE_ID` | `00000000-0000-0000-0000-000000000003` |
-| `PBI_REPORT_ID` | `00000000-0000-0000-0000-000000000004` |
+| `PBI_TENANT_ID` | Local notes only |
+| `PBI_CLIENT_ID` | Local notes only |
+| `PBI_CLIENT_SECRET` | Function environment only. Do not commit it |
+| `PBI_WORKSPACE_ID` | Local notes only |
+| `PBI_REPORT_ID` | Local notes only |
 
-The caller must already be signed in. The function refuses a request with no Cognito `sub`.
+The caller must already be signed in. The function refuses a request with no sign-in subject.
 
 ## On the page
 
-A signed-in visit to the Pumps page shows the certified report. Leave the Snowflake model unchanged. Do not add DAX that recomputes demand, available, short, received, or put away. The workspace is on the Fabric trial, not a purchased F2 capacity.
+A signed-in visit to the Pumps page shows the certified report. Leave the Snowflake model unchanged. Do not add DAX that recomputes demand, available, short, received, or put away. The workspace is on a Fabric trial, not a purchased F2 capacity.
 
 ## Check after it is on the page
 

@@ -19,14 +19,14 @@ Interview demo for one physical part: a 1-inch gear pump, revision C, golden id 
 ## Where the work stands
 
 - The Snowflake demo is built, loaded, and pushed on branch `dev`.
-- The Power BI page is done and saved on the Windows PC as `pump-position.pbix`. That file is not committed. It has three visuals: Product Position, a Short card, and Exceptions.
-- The report the site uses is `pump-position` in workspace `pumps-demo`, on the Fabric trial capacity, signed in as `dev@example.onmicrosoft.com`. An older copy remains in My workspace. Publish to web is on, and a public embed code exists. The Pumps page does not use that iframe.
-- The Entra app `pumps-embedded` is a Member of `pumps-demo`. The client id, workspace id, and report id are in [publish-to-dliv.md](publish-to-dliv.md). The client secret stays in the Lambda environment and is not committed.
-- The signed-in Pumps page on https://dev.dliv.com shows the certified report. A visitor sees the product row, Short 6, and the 88102 exception.
-- `GET /pumps/embed` is deployed on the dropbox API at `https://example.execute-api.us-east-1.amazonaws.com/prod/pumps/embed`. The Amplify `dev` branch sets `PUMPS_EMBED_API_URL` to that address. `main` does not have the variable.
+- The Power BI page is done and saved as `pump-position.pbix`. That file is not committed. It has three visuals: Product Position, a Short card, and Exceptions.
+- The report the site uses is `pump-position` in workspace `pumps-demo`, on a Fabric trial capacity. An older copy remains in My workspace. A public embed code exists for a browser check. The Pumps page does not use that iframe.
+- The Entra app `pumps-embedded` is a Member of `pumps-demo`. Sign-in addresses, tenant ids, and the embed endpoint stay in local notes. The client secret stays in the function environment and is not committed.
+- A signed-in visit to the Pumps page shows the certified report. A visitor sees the product row, Short 6, and the 88102 exception.
+- `GET /pumps/embed` issues the embed token after sign-in. The site's dev environment points at that function. The address is not in this file.
 
 ## Next
 
 The embed is working. Leave the Snowflake model unchanged. Do not add parts, and do not write DAX that recomputes demand, available, short, received, or put away.
 
-The workspace is on the Fabric trial, not a purchased F2 capacity. The embed lasts for the rest of that trial.
+The workspace is on a Fabric trial, not a purchased F2 capacity. The embed lasts for the rest of that trial.
